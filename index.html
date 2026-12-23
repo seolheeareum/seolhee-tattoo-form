@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seolhee Tattoo — Consultation Request</title>
+<meta name="description" content="Tattoo consultation request for Seolhee, Seoul-based tattoo artist. Korean motifs, plum blossom branches, animation and fantasy.">
+<style>
+  :root { --brown:#7a4a2b; --cream:#faf6f1; --ink:#2b2118; --line:#e5d9cc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--cream); color:var(--ink); }
+  .wrap { max-width:640px; margin:0 auto; padding:40px 20px 80px; }
+  h1 { font-size:28px; margin:0 0 6px; letter-spacing:.5px; }
+  .sub { color:#6b5a4a; margin:0 0 28px; line-height:1.5; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 24px; }
+  label { display:block; font-weight:600; font-size:14px; margin:18px 0 6px; }
+  label:first-child { margin-top:0; }
+  .hint { font-weight:400; color:#8a7763; font-size:13px; display:block; margin-top:2px; }
+  input[type=text], input[type=email], select, textarea {
+    width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:9px;
+    font-size:15px; background:#fff; color:var(--ink);
+  }
+  textarea { min-height:90px; resize:vertical; }
+  input[type=file] { width:100%; font-size:14px; padding:8px 0; }
+  .notice { background:#f5ecdf; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:22px 0 4px; font-size:14px; line-height:1.6; }
+  .check { display:flex; gap:10px; align-items:flex-start; margin:20px 0 4px; font-size:14px; line-height:1.5; }
+  .check input { margin-top:3px; width:17px; height:17px; flex:none; }
+  button { width:100%; margin-top:24px; padding:15px; border:0; border-radius:10px;
+    background:var(--brown); color:#fff; font-size:16px; font-weight:700; cursor:pointer; }
+  button:disabled { opacity:.55; cursor:default; }
+  .msg { margin-top:18px; padding:14px 16px; border-radius:10px; font-size:14px; line-height:1.6; display:none; }
+  .msg.ok { display:block; background:#eef6ea; border:1px solid #cfe3c4; }
+  .msg.err { display:block; background:#fbeeee; border:1px solid #f0cfcf; }
+  .foot { text-align:center; color:#8a7763; font-size:13px; margin-top:26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Seolhee Tattoo</h1>
+  <p class="sub">Consultation request — Seoul-based tattoo artist working with Korean motifs,
+  plum blossom branches, animation and fantasy. Please fill in the form below and I will reply by email.</p>
+
+  <form class="card" id="form">
+    <label>Your name *</label>
+    <input type="text" name="name" required autocomplete="name">
+
+    <label>Email *</label>
+    <input type="email" name="email" required autocomplete="email">
+
+    <label>Instagram <span class="hint">Optional — helps me recognise you from DM conversations.</span></label>
+    <input type="text" name="instagram" placeholder="@yourhandle">
+
+    <label>Preferred city *</label>
+    <select name="city" required>
+      <option value="">Please select</option>
+      <option>Seoul</option>
+      <option>Paris</option>
+      <option>Rome</option>
+      <option>Copenhagen</option>
+      <option>Berlin</option>
+      <option>Other</option>
+    </select>
+
+    <label>Preferred dates * <span class="hint">e.g. 4 January 2027, or any day between 2–5 January. Please mention if you are only available on weekends.</span></label>
+    <input type="text" name="preferred_dates" required>
+
+    <label>Design subject * <span class="hint">What would you like tattooed? e.g. plum blossom branch with a small snake.</span></label>
+    <textarea name="subject" required></textarea>
+
+    <label>Size (cm) * <span class="hint">Approximate width × height, e.g. 15 × 20 cm.</span></label>
+    <input type="text" name="size_cm" required placeholder="15 x 20 cm">
+
+    <label>Colour *</label>
+    <select name="color" required>
+      <option value="">Please select</option>
+      <option>Colour</option>
+      <option>Black &amp; grey</option>
+      <option>Open to advice</option>
+    </select>
+
+    <label>Placement * <span class="hint">Where on your body? e.g. left shoulder down to upper arm.</span></label>
+    <input type="text" name="placement" required>
+
+    <label>Reference photos <span class="hint">Images that show the style or subject you like. Up to 5 images.</span></label>
+    <input type="file" name="reference_photos" accept="image/*" multiple>
+
+    <label>Photo of the placement, marked <span class="hint">Please attach a photo of your own body part with the desired size roughly marked on it (pen or tape is fine). Body sizes differ from person to person, so this helps me quote accurately.</span></label>
+    <input type="file" name="body_photos" accept="image/*" multiple>
+
+    <label>Anything else? <span class="hint">Allergies, cover-up of an existing tattoo, travel plans, questions…</span></label>
+    <textarea name="message"></textarea>
+
+    <div class="notice">
+      <strong>Deposit &amp; booking</strong><br>
+      A date is confirmed only after a deposit of <strong>10% of the total price, minimum USD 500</strong>,
+      paid via <strong>PayPal</strong>. I will send you a deposit invoice once we agree on the design and date.
+    </div>
+
+    <label class="check">
+      <input type="checkbox" name="age_check" required>
+      <span>I confirm that I am 18 years of age or older. *</span>
+    </label>
+
+    <button type="submit" id="submitBtn">Send consultation request</button>
+    <div class="msg" id="msg"></div>
+  </form>
+
+  <p class="foot">@seolheetattoo</p>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('form');
+  var btn = document.getElementById('submitBtn');
+  var msg = document.getElementById('msg');
+  var cfg = window.SUPABASE_CONFIG || {};
+
+  function show(kind, text) {
+    msg.className = 'msg ' + kind;
+    msg.textContent = text;
+    msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+    });
+  }
+
+  function safeName(name) {
+    return name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-80);
+  }
+
+  async function uploadFiles(id, files, prefix) {
+    var paths = [];
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      var path = id + '/' + prefix + (i + 1) + '_' + safeName(f.name);
+      var res = await fetch(cfg.url + '/storage/v1/object/reference-photos/' + path, {
+        method: 'POST',
+        headers: {
+          'apikey': cfg.publishableKey,
+          'Authorization': 'Bearer ' + cfg.publishableKey,
+          'Content-Type': f.type || 'application/octet-stream',
+          'x-upsert': 'false'
+        },
+        body: f
+      });
+      if (!res.ok) throw new Error('Photo upload failed (' + res.status + '). Please try smaller images.');
+      paths.push(path);
+    }
+    return paths;
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (!cfg.url || !cfg.publishableKey || cfg.publishableKey.indexOf('YOUR_') === 0) {
+      show('err', 'This form is not fully set up yet. Please contact me on Instagram @seolheetattoo.');
+      return;
+    }
+    var fd = new FormData(form);
+    var refFiles = Array.from(form.reference_photos.files || []).slice(0, 5);
+    var bodyFiles = Array.from(form.body_photos.files || []).slice(0, 5);
+    var all = refFiles.concat(bodyFiles);
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].size > 10 * 1024 * 1024) {
+        show('err', 'Each photo must be under 10 MB. Please resize "' + all[i].name + '" and try again.');
+        return;
+      }
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    msg.className = 'msg';
+    try {
+      var id = uuid();
+      var refPaths = await uploadFiles(id, refFiles, 'ref_');
+      var bodyPaths = await uploadFiles(id, bodyFiles, 'body_');
+
+      var payload = {
+        id: id,
+        name: fd.get('name').trim(),
+        email: fd.get('email').trim(),
+        instagram: (fd.get('instagram') || '').trim() || null,
+        city: fd.get('city'),
+        preferred_dates: fd.get('preferred_dates').trim(),
+        subject: fd.get('subject').trim(),
+        size_cm: fd.get('size_cm').trim(),
+        color: fd.get('color'),
+        placement: fd.get('placement').trim(),
+        message: (fd.get('message') || '').trim() || null,
+        reference_photo_paths: refPaths,
+        body_photo_paths: bodyPaths
+      };
+
+      var res = await fetch(cfg.url + '/rest/v1/consultations', {
+        method: 'POST',
+        headers: {
+          'apikey': cfg.publishableKey,
+          'Authorization': 'Bearer ' + cfg.publishableKey,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Submission failed (' + res.status + '). Please try again in a moment.');
+
+      form.reset();
+      show('ok', 'Thank you! Your consultation request has been received. I will reply to your email soon — please also check your spam folder.');
+    } catch (err) {
+      show('err', err.message || 'Something went wrong. Please try again, or contact me on Instagram @seolheetattoo.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send consultation request';
+    }
+  });
+})();
+</script>
+</body>
+</html>
